@@ -13,9 +13,9 @@ import { getCategories } from "@/lib/store-data";
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
-  title: { default: "Vaidora | Medical store", template: "%s | Vaidora" },
+  title: { default: "Velmeda | Medical store", template: "%s | Velmeda" },
   description: "Everyday care, vitamins, devices and pharmacist-checked prescription medicines, delivered or ready for pickup.",
-  openGraph: { siteName: "Vaidora", type: "website", locale: "en_IN" },
+  openGraph: { siteName: "Velmeda", type: "website", locale: "en_IN" },
   twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { themeColor: "#00824E" };

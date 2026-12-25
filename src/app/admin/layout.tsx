@@ -3,7 +3,7 @@ import { fontVariables } from "@/app/fonts";
 import "@/app/globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Admin | Vaidora", template: "%s | Vaidora admin" },
+  title: { default: "Admin | Velmeda", template: "%s | Velmeda admin" },
   robots: { index: false, follow: false },
 };
 

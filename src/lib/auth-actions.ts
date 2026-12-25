@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { mergeGuestCart } from "@/lib/cart";
 import { env } from "@/lib/env";
-import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
+import { isLocale, localePath } from "@/lib/i18n/config";
+import { safeNext } from "@/lib/safe-next";
 import { clientIp, withinLimit } from "@/lib/rate-limit";
 import { userClient } from "@/lib/supabase/server";
 
@@ -21,20 +22,16 @@ const parseIdentity = (channel: "email" | "phone", value: unknown) =>
 // Phone OTP needs an SMS provider in Supabase. Until the flag is on, the server refuses it too.
 const readChannel = (form: FormData) => (env.NEXT_PUBLIC_PHONE_OTP_ENABLED && form.get("channel") === "phone" ? "phone" : "email");
 
-/** Only same-site paths, so a crafted link can't bounce someone to another site after sign-in. */
-function safeNext(value: unknown, lang: Locale) {
-  const ok = z.string().regex(/^\/(?![/\\])[\w\-/]*$/).safeParse(value);
-  return ok.success ? ok.data : localePath(lang, "/account");
-}
-
 export async function requestCode(_: LoginState, form: FormData): Promise<LoginState> {
   const channel = readChannel(form);
   const to = parseIdentity(channel, form.get("to"));
   if (!to.success) return { step: "identify", channel, error: channel };
   if (!(await withinLimit("otp-send", to.data, await clientIp()))) return { step: "identify", channel, to: to.data, error: "limit" };
 
+  // The email holds a link, a code, or both, depending on how Supabase is set up. This is where the link returns to.
+  const lang = String(form.get("lang")), back = new URLSearchParams({ lang, next: safeNext(form.get("next"), isLocale(lang) ? lang : "en") });
   const supabase = await userClient();
-  const { error } = await supabase.auth.signInWithOtp(channel === "phone" ? { phone: to.data } : { email: to.data });
+  const { error } = await supabase.auth.signInWithOtp(channel === "phone" ? { phone: to.data } : { email: to.data, options: { emailRedirectTo: `${env.NEXT_PUBLIC_SITE_URL}/auth/callback?${back}` } });
   if (error) {
     console.error("requestCode failed", error.code);
     return { step: "identify", channel, to: to.data, error: "failed" };

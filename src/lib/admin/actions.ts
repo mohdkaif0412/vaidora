@@ -313,7 +313,7 @@ export async function addStaff(_: State, form: FormData): Promise<State> {
   const { error } = await (await userClient()).from("staff_members").insert({ user_id: userId, ...input.data });
   if (error) return { error: error.code === "23505" ? "That person is already on the staff list." : explain(error) };
   refresh();
-  return { ok: `${input.data.display_name} can now sign in with a code sent to ${email.data}.` };
+  return { ok: `${input.data.display_name} can now sign in from an email sent to ${email.data}.` };
 }
 export async function updateStaff(_: State, form: FormData): Promise<State> {
   await requireStaff("owner");

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { createStaff, db, readCode, removeUser, staffSignIn } from "./helpers";
+import { createStaff, db, readCode, removeUser, sql, staffSignIn } from "./helpers";
 
 test("customer signs in with an emailed code, then signs out", async ({ page }) => {
   const email = `e2e-${randomUUID().slice(0, 8)}@test.local`;
@@ -27,6 +27,24 @@ test("customer signs in with an emailed code, then signs out", async ({ page }) 
   const { data } = await db.auth.admin.listUsers({ perPage: 1000 });
   const id = data.users.find((u) => u.email === email)?.id;
   if (id) removeUser(id);
+});
+
+test("the link in a sign-in email works once, in the same browser only", async ({ page, browser }) => {
+  const email = `e2e-${randomUUID().slice(0, 8)}@test.local`;
+  await page.goto("/login?next=/account/addresses");
+  await page.getByLabel("Email address").fill(email);
+  await page.getByRole("button", { name: "Send code" }).click();
+  await expect(page.getByRole("heading", { name: "Check your messages" })).toBeVisible();
+  const [id, token] = sql(`select u.id, t.token_hash from auth.one_time_tokens t join auth.users u on u.id = t.user_id where u.email = '${email}'`).split("|");
+  try {
+    const back = encodeURIComponent(`${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback?lang=en&next=/account/addresses`);
+    const link = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/verify?token=${token}&type=magiclink&redirect_to=${back}`;
+    await page.goto(link);
+    await expect(page.getByRole("heading", { name: "Addresses" })).toBeVisible();
+    const other = await browser.newPage();
+    await other.goto(link);
+    await expect(other.getByText("That sign-in link has expired")).toBeVisible();
+  } finally { removeUser(id); }
 });
 
 test("a crafted next link cannot leave the site", async ({ page }) => {

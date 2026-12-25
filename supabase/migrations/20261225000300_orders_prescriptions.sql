@@ -243,7 +243,7 @@ create table public.faqs (
 );
 create table public.store_settings (
   id boolean primary key default true check (id),
-  store_name text not null default 'Vaidora',
+  store_name text not null default 'Velmeda',
   address text not null,
   state text not null,
   state_code text not null check (state_code ~ '^[0-9]{2}$'),

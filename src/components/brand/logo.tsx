@@ -12,11 +12,11 @@ export function Mark({ className = "size-9", invert = false }: { className?: str
 }
 export function Wordmark({ invert = false }: { invert?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2.5" role="img" aria-label="Vaidora">
+    <span className="inline-flex items-center gap-2.5" role="img" aria-label="Velmeda">
       <Mark invert={invert} />
-      {/* The dot of the i is a marigold capsule, drawn over a dotless ı. */}
-      <span aria-hidden="true" className={`font-display text-[1.7rem] leading-none font-bold tracking-[-0.04em] ${invert ? "text-white" : ""}`}>
-        Va<span className="relative">ı<span className="absolute top-[0.11em] left-1/2 h-[0.17em] w-[0.31em] -translate-x-1/2 -rotate-[24deg] rounded-full bg-amber" /></span>dora
+      {/* A marigold capsule closes the name, like a full stop. */}
+      <span aria-hidden="true" className={`inline-flex items-end font-display text-[1.7rem] leading-none font-bold tracking-[-0.04em] ${invert ? "text-white" : ""}`}>
+        Velmeda<span className="mb-[0.13em] ml-[0.12em] h-[0.17em] w-[0.31em] -rotate-[24deg] rounded-full bg-amber" />
       </span>
     </span>
   );

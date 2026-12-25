@@ -34,8 +34,8 @@ function compose(template: string, p: Payload, hi: boolean): Copy | null {
 const escape = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 async function send(to: string, subject: string, text: string, link: string, hi: boolean) {
-  const from = process.env.EMAIL_FROM ?? "Vaidora <orders@example.com>";
-  const html = `<div style="font-family:Arial,sans-serif;color:#0A2A1F;max-width:480px;margin:0 auto;padding:32px 24px"><p style="font-size:22px;font-weight:700;color:#00824E">Vaidora</p><p style="font-size:16px;line-height:1.6">${escape(text)}</p><p><a href="${escape(link)}" style="display:inline-block;background:#00824E;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none">${hi ? "Vaidora पर देखें" : "Open Vaidora"}</a></p></div>`;
+  const from = process.env.EMAIL_FROM ?? "Velmeda <orders@example.com>";
+  const html = `<div style="font-family:Arial,sans-serif;color:#0A2A1F;max-width:480px;margin:0 auto;padding:32px 24px"><p style="font-size:22px;font-weight:700;color:#00824E">Velmeda</p><p style="font-size:16px;line-height:1.6">${escape(text)}</p><p><a href="${escape(link)}" style="display:inline-block;background:#00824E;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none">${hi ? "Velmeda पर देखें" : "Open Velmeda"}</a></p></div>`;
   const plain = `${text}\n\n${link}`;
   const provider = process.env.EMAIL_PROVIDER;
   const address = /^(.*)<(.+)>$/.exec(from);

@@ -13,5 +13,5 @@ export async function GET(request: NextRequest) {
   else return new Response("Not found", { status: 404 });
   const date = z.iso.date();
   const report = def ? await def.run(date.catch(storeDate(-30)).parse(p.get("from")), date.catch(storeDate()).parse(p.get("to"))) : await productCsv();
-  return new Response(toCsv(report), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="vaidora-${name}-${storeDate()}.csv"`, "Cache-Control": "private, no-store" } });
+  return new Response(toCsv(report), { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="velmeda-${name}-${storeDate()}.csv"`, "Cache-Control": "private, no-store" } });
 }

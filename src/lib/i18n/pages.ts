@@ -13,7 +13,7 @@ type Copy = {
 export const pages: Record<Locale, Copy> = {
   en: {
     about: {
-      title: "A chemist's cabinet, opened up", lead: "Vaidora is a medical store you can visit, call or order from. The same pharmacists look after all three.",
+      title: "A chemist's cabinet, opened up", lead: "Velmeda is a medical store you can visit, call or order from. The same pharmacists look after all three.",
       sections: [
         ["Every prescription is read by a person", "A registered pharmacist checks the medicine, strength, quantity and date before an order is confirmed. If something isn't clear, we ask."],
         ["Stock you can trust", "We track every batch and its expiry date. The earliest expiry goes out first, and expired stock is blocked from sale."],
@@ -54,7 +54,7 @@ export const pages: Record<Locale, Copy> = {
   },
   hi: {
     about: {
-      title: "केमिस्ट की अलमारी, आपके सामने", lead: "Vaidora एक मेडिकल स्टोर है जहाँ आप आ सकते हैं, फ़ोन कर सकते हैं या ऑनलाइन ऑर्डर कर सकते हैं। तीनों की देखरेख वही फ़ार्मासिस्ट करते हैं।",
+      title: "केमिस्ट की अलमारी, आपके सामने", lead: "Velmeda एक मेडिकल स्टोर है जहाँ आप आ सकते हैं, फ़ोन कर सकते हैं या ऑनलाइन ऑर्डर कर सकते हैं। तीनों की देखरेख वही फ़ार्मासिस्ट करते हैं।",
       sections: [
         ["हर प्रिस्क्रिप्शन एक इंसान पढ़ता है", "ऑर्डर पक्का होने से पहले पंजीकृत फ़ार्मासिस्ट दवा, ताकत, मात्रा और तारीख़ जाँचते हैं। कुछ साफ़ न हो तो हम पूछते हैं।"],
         ["भरोसेमंद स्टॉक", "हम हर बैच और उसकी एक्सपायरी का हिसाब रखते हैं। जिसकी तारीख़ पहले है वह पहले बिकता है, और एक्सपायर स्टॉक बिक्री से रोक दिया जाता है।"],

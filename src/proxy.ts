@@ -9,7 +9,7 @@ import { env } from "@/lib/env";
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
-  const isUnlocalised = isAdmin;
+  const isUnlocalised = isAdmin || pathname.startsWith("/auth/");
 
   // Social images keep their real address.
   if (pathname.includes("/opengraph-image")) return NextResponse.next();

@@ -1,4 +1,4 @@
-# Vaidora
+# Velmeda
 
 A medical store website for India: a 3D storefront, online ordering with pharmacist-checked prescriptions, and an admin panel.
 
@@ -36,10 +36,10 @@ npm run dev                   # http://127.0.0.1:3100
 ## Deploy
 
 **Supabase**
-1. Create a project, then `npx supabase login`, `npx supabase link` and `npx supabase db push`. This does not load demo data. To load it on a trial project, run `supabase/seed.sql` in the SQL editor.
+1. Create a project, then `npx supabase login`, `npx supabase link` and `npx supabase db push --remote` (without `--remote` it only touches your local copy). This does not load demo data. To load it on a trial project, run `supabase/seed.sql` in the SQL editor.
 2. If you skip the demo data, add one `store_settings` row, your categories and your brands before the first build. The seed file shows the shape.
 3. Authentication, URL configuration: set your site address.
-4. Authentication, Emails: paste `supabase/templates/code.html` into both "Magic link" and "Confirm signup". Without this, customers get a link instead of a code. Connect your own SMTP server, because Supabase's built-in one is only for testing.
+4. On Supabase's free email service, customers get a sign-in link, only your own team's addresses receive it, and the wording can't be changed. For real customers, connect your own SMTP server, then paste `supabase/templates/code.html` into both "Magic link" and "Confirm signup" to send 6-digit codes. Set the code length to 6.
 5. Authentication, Passwords: minimum length 12.
 6. Put the project's keys in `.env.local` and run `npm run owner:create`.
 

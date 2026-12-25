@@ -5,7 +5,7 @@ import { buttonClass } from "@/components/ui/button";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
-export const metadata: Metadata = { title: "Page not found | Vaidora", robots: { index: false } };
+export const metadata: Metadata = { title: "Page not found | Velmeda", robots: { index: false } };
 
 export default function GlobalNotFound() {
   return (

@@ -85,7 +85,7 @@ export function Parcel({ lid = () => 1, items = () => 0 }: { lid?: () => number;
     }
   });
   const w = 1.5, h = 0.66, d = 1.0, t = 0.025;
-  const label = useMemo(() => paint(512, 340, (c, W, H) => { c.fillStyle = "#fff"; c.fillRect(0, 0, W, H); c.fillStyle = "#0a2a1f"; fitText(c, "Vaidora", 34, 84, 300, 62); c.fillStyle = "#93a7a0"; [[34, 130, 330], [34, 168, 260], [34, 206, 300]].forEach(([x, y, l]) => c.fillRect(x, y, l, 14)); c.fillStyle = "#0a2a1f"; for (let x = 34, i = 0; x < 470; i++) { const b = [6, 3, 9, 4, 5, 3, 8][i % 7]; c.fillRect(x, 250, b, 60); x += b + [4, 7, 3, 6, 4][i % 5]; } }), []);
+  const label = useMemo(() => paint(512, 340, (c, W, H) => { c.fillStyle = "#fff"; c.fillRect(0, 0, W, H); c.fillStyle = "#0a2a1f"; fitText(c, "Velmeda", 34, 84, 300, 62); c.fillStyle = "#93a7a0"; [[34, 130, 330], [34, 168, 260], [34, 206, 300]].forEach(([x, y, l]) => c.fillRect(x, y, l, 14)); c.fillStyle = "#0a2a1f"; for (let x = 34, i = 0; x < 470; i++) { const b = [6, 3, 9, 4, 5, 3, 8][i % 7]; c.fillRect(x, 250, b, 60); x += b + [4, 7, 3, 6, 4][i % 5]; } }), []);
   useEffect(() => () => label.dispose(), [label]);
   const kraft = <meshStandardMaterial {...KRAFT} side={DoubleSide} />;
   const ref = (i: number) => (g: Group | null) => { flaps.current[i] = g; };

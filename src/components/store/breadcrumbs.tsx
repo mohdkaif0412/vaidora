@@ -4,7 +4,7 @@ import { localePath, type Locale } from "@/lib/i18n/config";
 import { JsonLd } from "./json-ld";
 
 export function Breadcrumbs({ lang, items }: { lang: Locale; items: { name: string; path: string }[] }) {
-  const all = [{ name: "Vaidora", path: "/" }, ...items];
+  const all = [{ name: "Velmeda", path: "/" }, ...items];
   return (
     <nav aria-label="Breadcrumb">
       <ol className="flex flex-wrap gap-x-2 text-sm text-ink-soft">

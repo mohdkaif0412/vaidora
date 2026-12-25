@@ -31,7 +31,7 @@ export function PayButton({ orderId, email, total, autoStart, t }: { orderId: st
       const [r, Checkout] = await Promise.all([beginPayment(orderId), loadCheckout()]);
       if (r.error !== undefined) return setState("failed");
       const box = new Checkout({
-        key: r.checkout.key, order_id: r.checkout.orderId, amount: r.checkout.amount, currency: "INR", name: "Vaidora", prefill: { email: email ?? undefined }, theme: { color: "#00824E" },
+        key: r.checkout.key, order_id: r.checkout.orderId, amount: r.checkout.amount, currency: "INR", name: "Velmeda", prefill: { email: email ?? undefined }, theme: { color: "#00824E" },
         handler: async (s: Success) => { setState("done"); await confirmPayment(s); router.refresh(); },
         modal: { ondismiss: () => setState((v) => (v === "done" ? v : "idle")) },
       });

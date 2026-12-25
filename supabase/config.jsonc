@@ -272,8 +272,8 @@
       "otp_expiry": 600,
       "template": {
         // Sign-in uses a 6-digit code, not a link, so it works across devices.
-        "magic_link": { "subject": "Your Vaidora sign-in code", "content_path": "./supabase/templates/code.html" },
-        "confirmation": { "subject": "Your Vaidora sign-in code", "content_path": "./supabase/templates/code.html" }
+        "magic_link": { "subject": "Your Velmeda sign-in code", "content_path": "./supabase/templates/code.html" },
+        "confirmation": { "subject": "Your Velmeda sign-in code", "content_path": "./supabase/templates/code.html" }
       },
 
       // Use a production-ready SMTP server
@@ -505,6 +505,22 @@
       // formatted with uppercase keywords, indent 2, max width 180, trailing commas,
       // and column/key alignment. Set to "null" to emit raw, unformatted SQL.
       // "format_options": "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}",
+    }
+  },
+  // The live site. Anything not listed here uses the values above.
+  "remotes": {
+    "production": {
+      "project_id": "thvxupfnpjkddoezztui",
+      "auth": {
+        "site_url": "https://velmeda.vercel.app",
+        "additional_redirect_urls": ["https://velmeda.vercel.app/**"],
+        // Nobody can register someone else's address with a password: it must be confirmed by email first.
+        "email": { "enable_confirmations": true, "max_frequency": "1m0s" },
+        "sms": { "enable_confirmations": true },
+        "mfa": { "totp": { "enroll_enabled": true, "verify_enabled": true } }
+      },
+      "db": { "pooler": { "default_pool_size": 15, "max_client_conn": 200 } },
+      "storage": { "vector": { "enabled": false } }
     }
   }
 }
