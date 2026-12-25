@@ -1,26 +1,128 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Design tokens. The default Tailwind palette is removed so only brand colours can be used. */
+@theme {
+  --color-*: initial;
+--color-porcelain: #f2fbf6; /* page tint */
+  --color-white: #ffffff;
+  --color-ink: #0a2a1f; /* text */
+  --color-ink-soft: #426154; /* secondary text: 6.6:1 on white */
+  --color-green: #00824e; /* brand and main buttons: 4.9:1 with white */
+  --color-green-hover: #00653d;
+  --color-green-bright: #00b86b; /* large shapes only */
+  --color-green-tint: #d3f7e2;
+  --color-amber: #ffb61e; /* marigold: highlights, always with ink text */
+  --color-amber-ink: #7a4300;
+  --color-amber-tint: #ffefbd;
+  --color-coral: #e5401b; /* offers, accents and large numerals */
+  --color-coral-ink: #c0310d;
+  --color-coral-tint: #ffe6df;
+  --color-mist: #d3ebdd;
+  --color-line-strong: #6b8f7e; /* form borders: over 3:1 on white */
+  --color-danger: #b3261e;
+  --color-danger-tint: #ffe9e6;
+
+  --font-display: var(--font-bricolage), var(--font-anek), sans-serif;
+  --font-sans: var(--font-instrument), var(--font-anek), sans-serif;
+
+  --radius-*: initial;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 22px;
+  --radius-full: 999px;
+  --shadow-card: 0 1px 2px rgb(10 42 31 / 0.06), 0 10px 24px -14px rgb(10 42 31 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(10 42 31 / 0.06), 0 22px 40px -18px rgb(10 42 31 / 0.34);
+
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  --text-5xl: 4rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl--line-height: 1.15;
+  --text-4xl--line-height: 1.08;
+  --text-5xl--line-height: 1.04;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--color-porcelain);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
   }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--color-coral);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+  button:not(:disabled) { cursor: pointer; }
+  .on-green :focus-visible { outline-color: var(--color-amber); }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Devanagari needs room above and below the line, and no tightening. Unlayered, so it beats text-* utilities. */
+:is(h1, h2, h3):lang(hi) { line-height: 1.35; letter-spacing: 0; }
+
+@utility shell {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+@utility price { font-variant-numeric: tabular-nums lining-nums; }
+
+/* The story has its own WhatsApp button, and phones have no room for a second one over the text. */
+@media (max-width: 899px) { body:has([data-hero-search]) [data-help] { display: none; } }
+
+/* Room for the cart's fixed checkout bar. */
+@media (max-width: 1023px) { body:has([data-cart-bar]) footer { padding-bottom: 6rem; } }
+
+/* On phones the product grid uses the full width, so the help button would cover an Add button. */
+@media (max-width: 639px) { body:has([data-list]) [data-help] { display: none; } }
+
+/* Nothing should float over the checkout. The order page and footer still link to help. */
+body:has([data-checkout]) [data-help] { display: none; }
+
+/* 3D: a still picture shows until the scene is ready, and stays when 3D is off. */
+/* Hidden until its first frames are drawn, so the live scene never overlaps the still picture. */
+.stage-host { position: absolute; inset: 0; visibility: hidden; }
+html[data-3d="on"] .stage-host { visibility: visible; }
+/* The colour behind the story changes with each scene. Text always sits on the flat part of it. */
+@property --scene { syntax: "<color>"; inherits: true; initial-value: #ffd449; }
+.story { --scene: #ffd449; transition: --scene 0.7s ease; background: var(--scene); }
+.story-scrim { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, var(--scene) 47%, transparent 57%); }
+@media (min-width: 900px) { .story-scrim { background: linear-gradient(90deg, var(--scene) 41%, transparent 53%); } }
+html[data-3d="on"] .still { visibility: hidden; }
+.still-only { display: none; }
+html[data-3d="off"] [data-scene] { min-height: auto; padding-block: 3.5rem; background: var(--tint); }
+@media (prefers-reduced-motion: reduce) { [data-scene] { min-height: auto !important; padding-block: 3.5rem; background: var(--tint); } }
+html[data-3d="off"] .still-only { display: block; }
+html[data-3d="off"] .stage-only { display: none; }
+@media (prefers-reduced-motion: reduce) { .still-only { display: block; } .stage-only { display: none; } }
+
+/* The home hero has its own, larger search box. */
+body:has([data-hero-search]) [data-header-search] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
