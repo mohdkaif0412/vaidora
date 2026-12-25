@@ -1,1 +1,6 @@
-{ "crons": [{ "path": "/api/cron", "schedule": "30 3 * * *" }] }
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "regions": ["bom1"],
+  "crons": [{ "path": "/api/cron", "schedule": "30 3 * * *" }]
+}
