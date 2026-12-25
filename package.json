@@ -17,7 +17,8 @@
     "owner:create": "tsx --env-file=.env.local scripts/create-owner.ts",
     "test:e2e": "playwright test",
     "stills": "tsx --env-file=.env.local scripts/render-stills.ts",
-    "packs": "tsx --env-file=.env.local scripts/render-packs.ts"
+    "packs": "tsx --env-file=.env.local scripts/render-packs.ts",
+    "owner:create:live": "scripts/create-live-owner.sh"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.29",
